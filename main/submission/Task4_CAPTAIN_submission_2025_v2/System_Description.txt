@@ -1,0 +1,60 @@
+Competition: COLIEE 2025
+Team: CAPTAIN
+Task: 4 Legal Textual Entailment
+
+###### Run 1
+1. Run tag: CAPTAIN-H1
+- Machine learning models: We use 2 models for this task
+ |-- For Data generation: 
+ |----- Model 1 name: Qwen/Qwen2-72B-Instruct
+ |----- Release date: June 7, 2024
+ |----- Model publication URL: https://huggingface.co/Qwen/Qwen2-72B-Instruct/tree/main
+ |-- For Fine-tunning/Inference:
+ |----- Model 2 name: philschmid/flan-t5-xxl-sharded-fp16
+ |----- Release date: October 24, 2022 (Flan-T5 release date on HuggingFace)
+ |----- Model publication URL: https://huggingface.co/philschmid/flan-t5-xxl-sharded-fp16/tree/main
+
+- External resources: No
+
+- Explaination:
+ |-- Our method involves two main steps:
+ |----- Step 1: Data Generation – We leverage the knowledge and reasoning of the pre-trained LLM (Qwen2-72B-Instruct) to generate additional data. This process includes extracting atomic causal rules from law articles (cause → effect) and using them to create new hypothesis pairs (entailed and not entailed by the original premise).
+ |----- Step 2: Fine-Tuning on the New Dataset – We combine the organizer’s data with our generated data (1 original:0.5 generated) and fine-tune the Flan-T5 model using LoRA.  For the H1 run, we employ a single fine-tuned Flan-T5 model with the best average test score on all test sets.
+
+###### Run 2
+2. Run tag: CAPTAIN-H2
+- Machine learning models: We use 2 models for this task
+ |-- For Data generation: 
+ |----- Model name 1: Qwen/Qwen2-72B-Instruct
+ |----- Release date: June 7, 2024
+ |----- Model publication URL: https://huggingface.co/Qwen/Qwen2-72B-Instruct/tree/main
+ |-- For Fine-tunning/Inference:
+ |----- Model name 2: philschmid/flan-t5-xxl-sharded-fp16
+ |----- Release date: October 24, 2022 (Flan-T5 release date on HuggingFace)
+ |----- Model publication URL: https://huggingface.co/philschmid/flan-t5-xxl-sharded-fp16/tree/main
+
+- External resources: No
+
+- Explaination:
+ |-- Our method involves two main steps:
+ |----- Step 1: Data Generation – We leverage the knowledge and reasoning of the pre-trained LLM (Qwen2-72B-Instruct) to generate additional data. This process includes extracting atomic causal rules from law articles (cause → effect) and using them to create new hypothesis pairs (entailed and not entailed by the original premise).
+ |----- Step 2: Fine-Tuning on the New Dataset – We combine the organizer’s data with our generated data (2 original:2 generated) and fine-tune the Flan-T5 model using LoRA. For the H2 run, we employ ensemble (voter) mechanism by using the top three fine-tuned Flan-T5 models with different hyperparameters and inference prompts for prediction on all test sets.
+
+###### Run 3
+3. Run tag: CAPTAIN-H3
+- Machine learning models: We use 2 models for this task
+ |-- For Data generation: 
+ |----- Model 1 name: Qwen/Qwen2-72B-Instruct
+ |----- Release date: June 7, 2024
+ |----- Model publication URL: https://huggingface.co/Qwen/Qwen2-72B-Instruct/tree/main
+ |-- For Fine-tunning/Inference:
+ |----- Model 2 name: philschmid/flan-t5-xxl-sharded-fp16
+ |----- Release date: October 24, 2022 (Flan-T5 release date on HuggingFace)
+ |----- Model publication URL: https://huggingface.co/philschmid/flan-t5-xxl-sharded-fp16/tree/main
+
+- External resources: No
+
+- Explaination:
+ |-- Our method involves two main steps:
+ |----- Step 1: Data Generation – We leverage the knowledge and reasoning of the pre-trained LLM (Qwen2-72B-Instruct) to generate additional data. This process includes extracting atomic causal rules from law articles (cause → effect) and using them to create new hypothesis pairs (entailed and not entailed by the original premise).
+ |----- Step 2: Fine-Tuning on the New Dataset – We combine the organizer’s data with our generated data (1 original:0.5 generated) and fine-tune a Flan-T5 model using LoRA. For the H3 run, we employ ensemble (voter) mechanism by using the top three fine-tuned Flan-T5 models with different hyperparameters and inference prompts for prediction on all test sets.
